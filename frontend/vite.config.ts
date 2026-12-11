@@ -11,5 +11,5 @@ export default defineConfig({
       '/socket.io': { target: 'http://localhost:4000', ws: true, changeOrigin: true },
     },
   },
-  test: { environment: 'jsdom', setupFiles: './src/test.setup.ts' },
+  test: { environment: 'jsdom', setupFiles: './src/test.setup.ts', include: ['src/**/*.{test,spec}.{ts,tsx}'] },
 });

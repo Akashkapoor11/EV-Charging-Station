@@ -1,7 +1,7 @@
 import { createTheme } from '@mui/material/styles';
 
 // ── Brand tokens ──────────────────────────────────────────────────────────────
-const forestLight = '#116B4F';
+const forest = '#116B4F';
 const forestDark  = '#4EBB8B';
 const ink         = '#142A22';
 
@@ -16,7 +16,7 @@ const borderDark   = '#1E3828';
 
 export function createAppTheme(mode: 'light' | 'dark') {
   const dark = mode === 'dark';
-  const forest  = dark ? forestDark  : forestLight;
+  const activeForest = dark ? forestDark : forest;
   const canvas  = dark ? canvasDark  : canvasLight;
   const paper   = dark ? paperDark   : '#FFFFFF';
   const border  = dark ? borderDark  : borderLight;
@@ -25,7 +25,7 @@ export function createAppTheme(mode: 'light' | 'dark') {
     palette: {
       mode,
       primary: {
-        main:         forest,
+        main:         activeForest,
         dark:         dark ? '#2E9A6E' : '#0B4F3A',
         light:        dark ? '#1E4435' : '#DDF2E8',
         contrastText: dark ? '#0B1F14' : '#FFFFFF',

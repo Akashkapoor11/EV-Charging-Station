@@ -46,7 +46,8 @@ export class ChargerEventsGateway implements OnGatewayConnection, OnGatewayDisco
   async subscribeStation(@ConnectedSocket() client: Socket, @MessageBody() payload: { stationId: string }) {
     const user = client.data.user as { id: string; roleCode: RoleCode } | undefined;
     if (!user || !payload?.stationId) return { ok: false };
-    if (!([RoleCode.ADMIN, RoleCode.STATION_OPERATOR, RoleCode.OPERATIONS_MANAGER] as string[]).includes(user.roleCode)) return { ok: false, message: 'Station-room subscriptions are limited to network operations roles' };
+    const staffRoles: RoleCode[] = [RoleCode.ADMIN, RoleCode.STATION_OPERATOR, RoleCode.OPERATIONS_MANAGER];
+    if (!staffRoles.includes(user.roleCode)) return { ok: false, message: 'Station-room subscriptions are limited to network operations roles' };
     client.join(`station:${payload.stationId}`);
     return { ok: true, stationId: payload.stationId };
   }
