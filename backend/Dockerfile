@@ -1,5 +1,5 @@
 # Build the API independently from the browser workspace.
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 RUN apk add --no-cache openssl
 WORKDIR /app
 
@@ -13,7 +13,7 @@ RUN npm run build
 # because the container applies versioned migrations before starting NestJS.
 RUN npm prune --omit=dev --no-audit --no-fund
 
-FROM node:22-alpine AS runtime
+FROM node:25-alpine AS runtime
 RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 WORKDIR /app
