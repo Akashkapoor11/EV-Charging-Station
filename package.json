@@ -1,0 +1,41 @@
+{
+  "name": "green-mobility-charge-hub",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Enterprise-style EV charging network and slot booking platform",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c green,cyan \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run start:dev -w @greenhub/backend",
+    "dev:frontend": "npm run dev -w @greenhub/frontend",
+    "build": "npm run build -w @greenhub/backend && npm run build -w @greenhub/frontend",
+    "lint": "npm run lint -w @greenhub/backend && npm run lint -w @greenhub/frontend",
+    "test": "npm run test -w @greenhub/backend && npm run test -w @greenhub/frontend",
+    "test:e2e": "npm run test:e2e -w @greenhub/frontend",
+    "db:generate": "npm run db:generate -w @greenhub/backend",
+    "db:migrate": "npm run db:migrate -w @greenhub/backend",
+    "db:deploy": "npm run db:deploy -w @greenhub/backend",
+    "db:seed": "npm run db:seed -w @greenhub/backend",
+    "db:studio": "npm run db:studio -w @greenhub/backend",
+    "verify:source": "node scripts/verify-project.mjs && node scripts/check-typescript-syntax.mjs && node scripts/check-local-imports.mjs && node scripts/check-dependencies.mjs && node scripts/check-config-syntax.mjs && node scripts/run-pure-logic-checks.mjs",
+    "verify:pure": "node scripts/run-pure-logic-checks.mjs",
+    "export:source": "node scripts/export-source.mjs",
+    "typecheck": "npm run lint",
+    "format": "prettier --write \"{backend,frontend,scripts}/**/*.{ts,tsx,js,mjs,json}\" \"*.{json,md,yml,yaml}\" \"docs/**/*.md\"",
+    "format:check": "prettier --check \"{backend,frontend,scripts}/**/*.{ts,tsx,js,mjs,json}\" \"*.{json,md,yml,yaml}\" \"docs/**/*.md\"",
+    "check": "npm run verify:source && npm run lint && npm test && npm run build",
+    "db:validate": "npm run prisma:validate -w @greenhub/backend"
+  },
+  "devDependencies": {
+    "archiver": "^7.0.1",
+    "concurrently": "^9.2.1",
+    "prettier": "^3.6.2"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
+}

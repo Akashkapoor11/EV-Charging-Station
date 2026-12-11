@@ -1,0 +1,27 @@
+node_modules/
+**/node_modules/
+**/dist/
+**/coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+backend/src/generated/
+backend/.env
+frontend/.env
+backend/prisma/*.db
+playwright-report/
+test-results/
+
+dist/
+coverage/
+backend/prisma/dev.db
+
+# Local IDE / OS metadata
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Generated source archive is intentionally checked in for the QA Workbench download.

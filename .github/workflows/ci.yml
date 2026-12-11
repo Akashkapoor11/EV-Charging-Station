@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Source validation, tests and builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://greenhub:greenhub_dev_password@localhost:5432/greenhub?schema=public
+      REDIS_URL: redis://localhost:6379
+      JWT_ACCESS_SECRET: ci-access-secret-that-is-longer-than-thirty-two-characters
+      JWT_REFRESH_SECRET: ci-refresh-secret-that-is-different-and-longer-than-32
+      CLIENT_URL: http://localhost:5173
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install workspace dependencies
+        run: npm install --no-audit --no-fund
+      - name: Validate Prisma schema
+        run: npm run db:validate
+      - name: Generate Prisma client
+        run: npm run db:generate
+      - name: Verify repository structure and source invariants
+        run: npm run verify:source
+      - name: Type-check workspaces
+        run: npm run lint
+      - name: Run API and frontend tests
+        run: npm test
+      - name: Build API and frontend
+        run: npm run build
