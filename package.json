@@ -30,7 +30,7 @@
     "db:validate": "npm run prisma:validate -w @greenhub/backend"
   },
   "devDependencies": {
-    "archiver": "^7.0.1",
+    "archiver": "^8.0.0",
     "concurrently": "^9.2.1",
     "prettier": "^3.6.2"
   },
