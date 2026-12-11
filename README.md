@@ -1,14 +1,6 @@
 # Green Mobility Charge Hub
-
-**TCS Xplore League Semifinals · React + Node case study**  
-**Assigned BRD:** `EV_Charging_Network_React_BRD5.pdf`  
-**Product:** EV Charging Network & Slot Booking Management Platform  
-**Repository release:** `1.3.0`
-
+** EV Charging Network & Slot Booking Management Platform  
 Green Mobility Charge Hub is a modular full-stack implementation of the assigned EV charging-network BRD. It supports EV-owner journeys, charging-station operations, conflict-safe booking, charging sessions and billing, maintenance, real-time network updates, reports, audit review and the Section 12 QA deliverables.
-
-> [!IMPORTANT]
-> The supplied TCS materials provide the BRD and candidate allocations, not a production station/customer dataset, charger telemetry feed or payment credentials. Seeded stations, users, vehicles, bookings, tariffs and tickets are fictional demo records. Charging meter readings are simulated, payment is mock-only, and map coordinates are illustrative. Do not present these records as real TCS operational data.
 
 ## Product capabilities
 
