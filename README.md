@@ -241,7 +241,3 @@ Read [`docs/ASSUMPTIONS_AND_LIMITATIONS.md`](docs/ASSUMPTIONS_AND_LIMITATIONS.md
 ## Deployment
 
 See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the local Docker workflow, production-style Compose example, HTTPS/cookie requirements, health checks and database backup notes. The provided Compose stack is a deployment baseline and does not include real charger hardware or payment provider integrations.
-
-## Code comprehension and presentation integrity
-
-Read `docs/DEVELOPER_CODE_MAP.md`, `docs/REPOSITORY_FILE_MAP.md`, `docs/BRD_TRACEABILITY.md`, `docs/TEST_PLAN.md` and `docs/DEMO_SCRIPT.md`. The repository file map lists each source/test/tooling file with its current line count and responsibility. Before presenting, run the final code on your own PC, execute the tests, inspect the critical booking/billing/maintenance services and rehearse the flows. Be explicit about simulated integrations and unverified checks. Do not claim to have run a capability that you have not personally tested.
